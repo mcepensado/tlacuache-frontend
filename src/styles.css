@@ -1,0 +1,287 @@
+/* src/styles.css */
+@import "primeicons/primeicons.css";
+@import "primeflex/primeflex.css";
+
+:root,
+:root[data-theme="light"] {
+  --suite-bg: #F4F6F9;
+  --suite-surface: #ffffff;
+  --suite-border: #cbd5e1;
+  --suite-border-subtle: #e2e8f0;
+  --suite-text: #2c3e50;
+  --suite-text-muted: #64748b;
+  --suite-shadow: 0 10px 25px rgba(15, 23, 42, 0.14);
+
+  /* Compatibilidad con Tlacuache */
+  --tlacuache-primary: #1B4F72;
+  --tlacuache-primary-dark: #154360;
+  --tlacuache-primary-light: #2E86C1;
+  --tlacuache-bg: var(--suite-bg);
+
+  /* Acento por defecto de la suite */
+  --app-primary: var(--tlacuache-primary);
+  --app-primary-dark: var(--tlacuache-primary-dark);
+  --app-primary-light: var(--tlacuache-primary-light);
+  --app-primary-text: var(--app-primary);
+
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --suite-bg: #0b1120;
+  --suite-surface: #111827;
+  --suite-border: #243044;
+  --suite-border-subtle: #1b2434;
+  --suite-text: #f1f5f9;
+  --suite-text-muted: #94a3b8;
+  --suite-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+
+  --tlacuache-bg: var(--suite-bg);
+  color-scheme: dark;
+}
+
+/* Clases temáticas por aplicación de la suite */
+.app-cacomixtle {
+  --app-primary: #7c3aed;
+  --app-primary-dark: #6d28d9;
+  --app-primary-light: #8b5cf6;
+  --app-primary-text: var(--app-primary);
+}
+
+.app-iguana {
+  --app-primary: #059669;
+  --app-primary-dark: #047857;
+  --app-primary-light: #10b981;
+  --app-primary-text: var(--app-primary);
+}
+
+.app-tlacuache {
+  --app-primary: #1B4F72;
+  --app-primary-dark: #154360;
+  --app-primary-light: #2E86C1;
+  --app-primary-text: var(--app-primary);
+}
+
+.app-zopilote {
+  --app-primary: #dc2626;
+  --app-primary-dark: #b91c1c;
+  --app-primary-light: #ef4444;
+  --app-primary-text: var(--app-primary);
+}
+
+/* Acentos de texto legibles en modo oscuro (mantiene --app-primary para el sidebar) */
+:root[data-theme="dark"] .app-cacomixtle {
+  --app-primary-text: #c4b5fd;
+  --app-primary-light: #a78bfa;
+}
+
+:root[data-theme="dark"] .app-iguana {
+  --app-primary-text: #6ee7b7;
+  --app-primary-light: #34d399;
+}
+
+:root[data-theme="dark"] .app-tlacuache {
+  --app-primary-text: #7cc4f8;
+  --app-primary-light: #5dade2;
+}
+
+:root[data-theme="dark"] .app-zopilote {
+  --app-primary-text: #fca5a5;
+  --app-primary-light: #f87171;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--suite-bg);
+  color: var(--suite-text);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.print-only-header {
+  display: none;
+}
+
+@media print {
+  .no-print, .layout-sidebar, .layout-topbar {
+    display: none !important;
+  }
+  .layout-main {
+    margin-left: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+  }
+  .print-only-header {
+    display: flex !important;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--app-primary, var(--tlacuache-primary));
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+  }
+  :root {
+    color-scheme: light;
+    --suite-bg: #ffffff;
+    --suite-surface: #ffffff;
+    --suite-border: #cbd5e1;
+    --suite-border-subtle: #e2e8f0;
+    --suite-text: #2c3e50;
+    --suite-text-muted: #64748b;
+    --app-primary-text: var(--app-primary);
+  }
+  body {
+    background-color: #ffffff;
+    color: #2c3e50;
+  }
+}
+
+/* Tarjetas compartidas de la suite */
+.p-card {
+  background-color: var(--suite-surface);
+  color: var(--suite-text);
+  border: 1px solid var(--suite-border);
+  border-radius: 12px;
+  box-shadow: var(--suite-shadow);
+}
+
+/* Overlays de p-select (montados en body) */
+.p-select-overlay,
+.p-select-panel {
+  background-color: var(--suite-surface) !important;
+  color: var(--suite-text) !important;
+  border: 1px solid var(--suite-border) !important;
+  border-radius: 8px !important;
+  box-shadow: var(--suite-shadow) !important;
+  z-index: 2100 !important;
+}
+
+.p-select-option {
+  background-color: var(--suite-surface) !important;
+  color: var(--suite-text) !important;
+  padding: 0.55rem 0.75rem !important;
+}
+
+.p-select-option:hover,
+.p-select-option.p-select-option-focus {
+  background-color: color-mix(in srgb, var(--app-primary) 8%, var(--suite-surface)) !important;
+  color: var(--suite-text) !important;
+}
+
+.p-select-option.p-select-option-selected {
+  background-color: color-mix(in srgb, var(--app-primary) 16%, var(--suite-surface)) !important;
+  color: var(--app-primary-text) !important;
+  font-weight: 600;
+}
+
+/* Tabla limpia estilo PrimeNG compartida entre apps */
+.suite-table .p-datatable-table {
+  border-collapse: collapse;
+  background: var(--suite-surface);
+}
+
+.suite-table .p-datatable-thead > tr > th {
+  background: var(--suite-surface);
+  color: var(--app-primary-text, var(--app-primary));
+  font-weight: 600;
+  font-size: 0.88rem;
+  padding: 0.9rem 1.05rem;
+  border: none;
+  border-bottom: 1px solid var(--suite-border);
+  white-space: nowrap;
+}
+
+.suite-table .p-datatable-tbody > tr {
+  background: var(--suite-surface);
+  transition: background-color 0.15s ease;
+}
+
+.suite-table .p-datatable-tbody > tr:hover {
+  background: color-mix(in srgb, var(--app-primary) 6%, var(--suite-surface));
+}
+
+.suite-table .p-datatable-tbody > tr > td {
+  padding: 0.85rem 1.05rem;
+  border: none;
+  border-bottom: 1px solid var(--suite-border-subtle);
+  color: var(--suite-text);
+  vertical-align: middle;
+}
+
+.suite-table .p-datatable-paginator-bottom,
+.suite-table .p-paginator {
+  background: var(--suite-surface);
+  color: var(--suite-text-muted);
+  border: none;
+  border-top: 1px solid var(--suite-border);
+  padding: 0.65rem 1rem;
+}
+
+.cell-main {
+  font-weight: 600;
+  color: var(--suite-text);
+  line-height: 1.3;
+}
+
+.cell-sub {
+  font-size: 0.8rem;
+  color: var(--suite-text-muted);
+  line-height: 1.25;
+  margin-top: 0.15rem;
+}
+
+/* Forzar contraste de encabezados de tabla en modo oscuro */
+:root[data-theme="dark"] .suite-table .p-datatable-thead > tr > th,
+:root[data-theme="dark"] .suite-table .p-datatable-thead > tr > th .p-datatable-column-title {
+  color: var(--app-primary-text, #7cc4f8) !important;
+}
+
+/* Botones secundarios con acento legible en claro y oscuro */
+.suite-table-actions .p-button.suite-btn-secondary,
+button.p-button.suite-btn-secondary {
+  color: var(--app-primary-text, var(--app-primary));
+  border-color: var(--app-primary-text, var(--app-primary));
+}
+
+:root[data-theme="dark"] button.p-button.suite-btn-secondary:not(:disabled) {
+  color: var(--app-primary-text, #7cc4f8) !important;
+  border-color: color-mix(in srgb, var(--app-primary-text, #7cc4f8) 65%, transparent) !important;
+  background-color: var(--suite-surface) !important;
+}
+
+:root[data-theme="dark"] button.p-button.suite-btn-secondary:disabled {
+  opacity: 1 !important;
+  color: #64748b !important;
+  border-color: #334155 !important;
+  background-color: var(--suite-surface) !important;
+}
+
+/* Íconos de acción (lápiz) en filas */
+:root[data-theme="dark"] .suite-table .p-datatable-tbody > tr > td .p-button-text {
+  color: var(--app-primary-text, #7cc4f8) !important;
+}
+
+/* Paginador: botón activo con acento visible */
+:root[data-theme="dark"] .suite-table .p-paginator .p-paginator-page.p-paginator-page-selected {
+  background-color: var(--app-primary) !important;
+  color: #ffffff !important;
+}
+
+/* Selector de fecha (datetime-local): bloque único limpio */
+:root[data-theme="dark"] input[type="datetime-local"] {
+  color-scheme: dark;
+}
+
+input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 0.75;
+  transition: opacity 0.15s ease, filter 0.15s ease;
+}
+
+input[type="datetime-local"]::-webkit-calendar-picker-indicator:hover {
+  opacity: 1;
+}
+
+:root[data-theme="dark"] input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+  filter: brightness(0) invert(0.85);
+  opacity: 0.9;
+}

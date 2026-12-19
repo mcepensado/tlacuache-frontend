@@ -1,0 +1,87 @@
+<div class="app-tlacuache flex min-h-screen">
+  <aside class="layout-sidebar w-18rem flex-shrink-0 text-white flex flex-column justify-content-between shadow-3 no-print"
+         style="background-color: var(--app-primary);">
+    <div>
+      <div class="p-3 flex align-items-center gap-3 border-bottom-1 border-white-alpha-20"
+           style="background-color: var(--app-primary-dark);">
+        <img src="assets/Tlacuache.png" alt="Tlacuache" class="w-3rem h-3rem border-round bg-white p-1" />
+        <div>
+          <div class="text-xl font-bold line-height-2">Tlacuache</div>
+          <div class="text-xs text-white-alpha-80">Servicios de Internet y L2L</div>
+        </div>
+      </div>
+
+      <nav class="p-2">
+        <a routerLink="/resumen" routerLinkActive="bg-white-alpha-20 font-bold"
+           class="flex align-items-center gap-2 p-3 border-round text-white no-underline hover:bg-white-alpha-10 mb-2">
+          <i class="pi pi-home"></i>
+          <span>Resumen</span>
+        </a>
+
+        <div *ngIf="config?.servicios_internet?.length" class="mt-3">
+          <div class="px-3 py-1 text-xs uppercase font-bold text-white-alpha-60">Servicios de Internet</div>
+          <div *ngFor="let srv of config?.servicios_internet" class="mb-2">
+            <div class="px-3 py-1 text-sm font-semibold text-blue-100">{{ srv.nombre }}</div>
+            <a [routerLink]="['/atenciones', 'INTERNET', srv.id]" routerLinkActive="bg-white-alpha-20 font-bold"
+               class="flex align-items-center gap-2 pl-4 pr-3 py-2 border-round text-white text-sm no-underline hover:bg-white-alpha-10">
+              <i class="pi pi-wrench text-xs"></i>
+              <span>Atenciones a servicio</span>
+            </a>
+          </div>
+        </div>
+
+        <div *ngIf="config?.enlaces_l2l?.length" class="mt-3">
+          <div class="px-3 py-1 text-xs uppercase font-bold text-white-alpha-60">Enlaces L2L</div>
+          <div *ngFor="let l2l of config?.enlaces_l2l" class="mb-3">
+            <div class="px-3 py-1 text-sm font-semibold text-blue-100">{{ l2l.nombre }}</div>
+            <a [routerLink]="['/atenciones', 'L2L', l2l.id]" routerLinkActive="bg-white-alpha-20 font-bold"
+               class="flex align-items-center gap-2 pl-4 pr-3 py-2 border-round text-white text-sm no-underline hover:bg-white-alpha-10">
+              <i class="pi pi-wrench text-xs"></i>
+              <span>Atenciones a servicio</span>
+            </a>
+            <a [routerLink]="['/monitoreo', l2l.id]" routerLinkActive="bg-white-alpha-20 font-bold"
+               class="flex align-items-center gap-2 pl-4 pr-3 py-2 border-round text-white text-sm no-underline hover:bg-white-alpha-10">
+              <i class="pi pi-chart-line text-xs"></i>
+              <span>Monitoreo a enlace L2L</span>
+            </a>
+            <a [routerLink]="['/reinicios', l2l.id]" routerLinkActive="bg-white-alpha-20 font-bold"
+               class="flex align-items-center gap-2 pl-4 pr-3 py-2 border-round text-white text-sm no-underline hover:bg-white-alpha-10">
+              <i class="pi pi-refresh text-xs"></i>
+              <span>Reinicios a enlace L2L</span>
+            </a>
+          </div>
+        </div>
+      </nav>
+    </div>
+
+    <div class="p-3 border-top-1 border-white-alpha-20 flex flex-column gap-2">
+      <button type="button"
+              (click)="themeService.toggle()"
+              class="w-full flex align-items-center justify-content-between px-3 py-2 border-round border-1 border-white-alpha-30 bg-white-alpha-10 hover:bg-white-alpha-20 text-white text-sm font-semibold cursor-pointer">
+        <span class="flex align-items-center gap-2">
+          <i class="pi" [ngClass]="themeService.theme() === 'dark' ? 'pi-sun' : 'pi-moon'"></i>
+          <span>{{ themeService.theme() === 'dark' ? 'Modo claro' : 'Modo oscuro' }}</span>
+        </span>
+        <span class="text-xs uppercase opacity-80">{{ themeService.theme() }}</span>
+      </button>
+
+      <div class="text-xs text-white-alpha-70">
+        INEEL · Infraestructura Institucional
+      </div>
+    </div>
+  </aside>
+
+  <main class="layout-main flex-1 overflow-auto">
+    <div class="print-only-header p-3">
+      <img src="assets/INEEL_longitudinal_color.png" alt="INEEL" style="height: 55px;" />
+      <div class="text-right">
+        <div class="font-bold text-lg" style="color: var(--app-primary)">Sistema Tlacuache</div>
+        <div class="text-xs" style="color: var(--suite-text-muted)">
+          Fecha de emisión: {{ fechaHoy | date:'dd/MM/yyyy HH:mm' }}
+        </div>
+      </div>
+    </div>
+
+    <router-outlet></router-outlet>
+  </main>
+</div>
